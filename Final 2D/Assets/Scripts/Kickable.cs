@@ -12,7 +12,7 @@ public class Kickable : MonoBehaviour
     private GameController _gameController;
 
     // ------------------------------------------------------------------------
-    // You don't need to code in this method :)
+    // You don't need to co  in this method :)
     private void Start ()
     {
         _gameController = GameObject.FindFirstObjectByType<GameController>();
@@ -26,6 +26,9 @@ public class Kickable : MonoBehaviour
         // Add the input force to the rigidbody to make the item fly.
 
         // Let the GameController know this object was kicked.
+        _wasKicked = true;
+        _rigidbody.AddForce(force, ForceMode2D.Impulse);
+        _gameController.Kicked(gameObject);
     }
 
     // ------------------------------------------------------------------------
